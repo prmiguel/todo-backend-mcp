@@ -1,0 +1,10 @@
+services:
+  openapi-fastmcp:
+    image: openapi-fastmcp
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    entrypoint: ["fastmcp", "run", "server.py"]
+    command: ["--host", "0.0.0.0", "--port", "8000", "--transport", "http"]

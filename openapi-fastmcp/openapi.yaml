@@ -1,0 +1,184 @@
+openapi: 3.0.3
+info:
+  title: Todo Backend API
+  description: API for managing todo items
+  version: 1.0.0
+  contact:
+    name: API Support
+servers:
+  - url: https://csharp-todo-backend.azurewebsites.net
+    description: Production server
+paths:
+  /api/v1/todo:
+    get:
+      summary: Get all todos
+      description: Retrieve a list of all todo items
+      operationId: getTodos
+      tags:
+        - todos
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Todo'
+        '500':
+          description: Internal server error
+    post:
+      summary: Create a new todo
+      description: Create a new todo item
+      operationId: createTodo
+      tags:
+        - todos
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTodoRequest'
+            examples:
+              example1:
+                value:
+                  title: test
+                  order: 3
+                  completed: false
+      responses:
+        '201':
+          description: Todo created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Todo'
+        '400':
+          description: Bad request
+        '500':
+          description: Internal server error
+  /api/v1/todo/{id}:
+    patch:
+      summary: Update a todo
+      description: Partially update a todo item by ID
+      operationId: updateTodo
+      tags:
+        - todos
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The todo item ID
+          schema:
+            type: string
+            format: uuid
+            example: 263e8c2d-2cab-4803-b159-1f06f4487086
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateTodoRequest'
+            examples:
+              updateCompleted:
+                value:
+                  completed: true
+              updateTitle:
+                value:
+                  title: test123
+      responses:
+        '200':
+          description: Todo updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Todo'
+        '400':
+          description: Bad request
+        '404':
+          description: Todo not found
+        '500':
+          description: Internal server error
+    delete:
+      summary: Delete a todo
+      description: Delete a todo item by ID
+      operationId: deleteTodo
+      tags:
+        - todos
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The todo item ID
+          schema:
+            type: string
+            format: uuid
+            example: 263e8c2d-2cab-4803-b159-1f06f4487086
+      responses:
+        '200':
+          description: Todo deleted successfully
+        '204':
+          description: No content
+        '404':
+          description: Todo not found
+        '500':
+          description: Internal server error
+components:
+  schemas:
+    Todo:
+      type: object
+      required:
+        - id
+        - title
+        - completed
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique identifier for the todo item
+          example: 263e8c2d-2cab-4803-b159-1f06f4487086
+        title:
+          type: string
+          description: The title of the todo item
+          example: test
+        order:
+          type: integer
+          description: The order/position of the todo item
+          example: 3
+        completed:
+          type: boolean
+          description: Whether the todo item is completed
+          example: false
+    CreateTodoRequest:
+      type: object
+      required:
+        - title
+      properties:
+        title:
+          type: string
+          description: The title of the todo item
+          example: test
+        order:
+          type: integer
+          description: The order/position of the todo item
+          example: 3
+        completed:
+          type: boolean
+          description: Whether the todo item is completed
+          default: false
+          example: false
+    UpdateTodoRequest:
+      type: object
+      description: Partial update request - all fields are optional
+      properties:
+        title:
+          type: string
+          description: The title of the todo item
+          example: test123
+        order:
+          type: integer
+          description: The order/position of the todo item
+          example: 1
+        completed:
+          type: boolean
+          description: Whether the todo item is completed
+          example: true
