@@ -1,4 +1,4 @@
-package mcp.backend.todo.spring_ai.client;
+package mcp.backend.todo.spring_ai.client.model;
 
 public record UpdateTodoRequest(
         String title,

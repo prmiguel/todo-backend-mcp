@@ -1,6 +1,4 @@
-package mcp.backend.todo.spring_ai.client;
-
-import com.fasterxml.jackson.annotation.JsonProperty;
+package mcp.backend.todo.spring_ai.client.model;
 
 public record Todo(
     String id,

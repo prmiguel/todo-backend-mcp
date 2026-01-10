@@ -1,5 +1,8 @@
 package mcp.backend.todo.spring_ai.client;
 
+import mcp.backend.todo.spring_ai.client.model.CreateTodoRequest;
+import mcp.backend.todo.spring_ai.client.model.Todo;
+import mcp.backend.todo.spring_ai.client.model.UpdateTodoRequest;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
