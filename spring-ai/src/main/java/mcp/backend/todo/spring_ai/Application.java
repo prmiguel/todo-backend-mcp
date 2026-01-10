@@ -13,9 +13,9 @@ public class Application {
 		SpringApplication.run(Application.class, args);
 	}
 
-	@Bean
-	public ToolCallbackProvider weatherTools(TodoBackendMcpService todoBackendMcpService) {
-		return  MethodToolCallbackProvider.builder().toolObjects(todoBackendMcpService).build();
-	}
+//	@Bean
+//	public ToolCallbackProvider weatherTools(TodoBackendMcpService todoBackendMcpService) {
+//		return  MethodToolCallbackProvider.builder().toolObjects(todoBackendMcpService).build();
+//	}
 
 }
